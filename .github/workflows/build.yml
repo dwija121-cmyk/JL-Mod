@@ -1,0 +1,35 @@
+name: Build APK Minimize
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: 'true'
+
+      - name: Pasang fitur minimize
+        run: |
+          cp minimize.patch "$RUNNER_TEMP/minimize.patch"
+          git checkout 776f13e364380583338ce73af0bc984a7409f676
+          git submodule update --init --recursive
+          git apply --ignore-space-change "$RUNNER_TEMP/minimize.patch"
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleOpenDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: app/build/outputs/apk/open/debug/*.apk
