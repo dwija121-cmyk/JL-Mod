@@ -2,6 +2,7 @@ name: Build APK Minimize
 
 on:
   workflow_dispatch:
+  push: 
 
 jobs:
   build:
