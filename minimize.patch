@@ -1,3 +1,79 @@
+diff --git a/app/build.gradle b/app/build.gradle
+index a3adbcd..a1484b1 100644
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -27,6 +27,13 @@ android {
+     }
+ 
+     signingConfigs {
++        // Fixed key for personal debug builds, so a new APK installs over the old one
++        debug {
++            storeFile file('jlmod-debug.jks')
++            storePassword 'android'
++            keyAlias 'androiddebugkey'
++            keyPassword 'android'
++        }
+         release {
+             Properties keystoreProps = new Properties()
+             File keystorePropsFile = rootProject.file("keystore.properties")
+diff --git a/app/jlmod-debug.jks b/app/jlmod-debug.jks
+new file mode 100644
+index 0000000000000000000000000000000000000000..94f663ce4e89528559a324c9431b02ebf3a1faac
+GIT binary patch
+literal 2602
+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
+
+literal 0
+HcmV?d00001
+
 diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
 index b07f9da..090d156 100644
 --- a/app/src/main/AndroidManifest.xml
@@ -40,10 +116,74 @@ index b07f9da..090d156 100644
              android:exported="false">
              <intent-filter>
 diff --git a/app/src/main/java/javax/microedition/lcdui/Canvas.java b/app/src/main/java/javax/microedition/lcdui/Canvas.java
-index dcf4dbd..7769bd0 100644
+index dcf4dbd..a19990a 100644
 --- a/app/src/main/java/javax/microedition/lcdui/Canvas.java
 +++ b/app/src/main/java/javax/microedition/lcdui/Canvas.java
-@@ -1295,7 +1295,10 @@ public abstract class Canvas extends Displayable {
+@@ -71,6 +71,7 @@ import javax.microedition.lcdui.overlay.FpsCounter;
+ import javax.microedition.lcdui.overlay.Layer;
+ import javax.microedition.lcdui.overlay.Overlay;
+ import javax.microedition.lcdui.overlay.OverlayView;
++import javax.microedition.shell.MacroRecorder;
+ import javax.microedition.shell.MicroActivity;
+ import javax.microedition.util.ContextHolder;
+ 
+@@ -251,6 +252,7 @@ public abstract class Canvas extends Displayable {
+ 	}
+ 
+ 	public void postKeyPressed(int keyCode) {
++		MacroRecorder.key(CanvasEvent.KEY_PRESSED, keyCode);
+ 		if (keyCode == KEY_SOFT_LEFT && softBar.fireLeftSoft()) {
+ 			skipLeftSoft = true;
+ 			return;
+@@ -264,6 +266,7 @@ public abstract class Canvas extends Displayable {
+ 	}
+ 
+ 	public void postKeyReleased(int keyCode) {
++		MacroRecorder.key(CanvasEvent.KEY_RELEASED, keyCode);
+ 		if (keyCode == KEY_SOFT_LEFT && skipLeftSoft) {
+ 			skipLeftSoft = false;
+ 			return;
+@@ -277,6 +280,7 @@ public abstract class Canvas extends Displayable {
+ 	}
+ 
+ 	public void postKeyRepeated(int keyCode) {
++		MacroRecorder.key(CanvasEvent.KEY_REPEATED, keyCode);
+ 		if (keyCode == KEY_SOFT_LEFT && skipLeftSoft) {
+ 			return;
+ 		} else if (keyCode == KEY_SOFT_RIGHT && skipRightSoft) {
+@@ -1141,6 +1145,7 @@ public abstract class Canvas extends Displayable {
+ 							lastPointerPos[id][0] = cX;
+ 							lastPointerPos[id][1] = cY;
+ 						}
++						MacroRecorder.pointer(CanvasEvent.POINTER_PRESSED, id, cX, cY);
+ 						Display.postEvent(CanvasEvent.getInstance(Canvas.this,
+ 								CanvasEvent.POINTER_PRESSED,
+ 								id,
+@@ -1171,6 +1176,7 @@ public abstract class Canvas extends Displayable {
+ 									lastPointerPos[id][0] = cX;
+ 									lastPointerPos[id][1] = cY;
+ 								}
++								MacroRecorder.pointer(CanvasEvent.POINTER_DRAGGED, id, cX, cY);
+ 								Display.postEvent(CanvasEvent.getInstance(Canvas.this,
+ 										CanvasEvent.POINTER_DRAGGED,
+ 										id,
+@@ -1198,6 +1204,7 @@ public abstract class Canvas extends Displayable {
+ 								lastPointerPos[id][0] = cX;
+ 								lastPointerPos[id][1] = cY;
+ 							}
++							MacroRecorder.pointer(CanvasEvent.POINTER_DRAGGED, id, cX, cY);
+ 							Display.postEvent(CanvasEvent.getInstance(Canvas.this,
+ 									CanvasEvent.POINTER_DRAGGED,
+ 									id,
+@@ -1223,6 +1230,7 @@ public abstract class Canvas extends Displayable {
+ 						int cY = Math.round(convertPointerY(y));
+ 						lastPointerPos[id][0] = cX;
+ 						lastPointerPos[id][1] = cY;
++						MacroRecorder.pointer(CanvasEvent.POINTER_RELEASED, id, cX, cY);
+ 						Display.postEvent(CanvasEvent.getInstance(Canvas.this,
+ 								CanvasEvent.POINTER_RELEASED,
+ 								id,
+@@ -1295,7 +1303,10 @@ public abstract class Canvas extends Displayable {
  			synchronized (surfaceLock) {
  				surface = null;
  			}
@@ -166,8 +306,202 @@ index 0000000..51b3581
 +		return null;
 +	}
 +}
+diff --git a/app/src/main/java/javax/microedition/shell/MacroRecorder.java b/app/src/main/java/javax/microedition/shell/MacroRecorder.java
+new file mode 100644
+index 0000000..a9da84f
+--- /dev/null
++++ b/app/src/main/java/javax/microedition/shell/MacroRecorder.java
+@@ -0,0 +1,188 @@
++package javax.microedition.shell;
++
++import android.os.Handler;
++import android.os.Looper;
++import android.os.SystemClock;
++
++import java.util.ArrayList;
++import java.util.List;
++
++import javax.microedition.lcdui.Canvas;
++import javax.microedition.lcdui.Display;
++import javax.microedition.lcdui.Displayable;
++import javax.microedition.lcdui.event.CanvasEvent;
++import javax.microedition.util.ContextHolder;
++
++/**
++ * Records key presses and screen touches sent to the game, with their timing,
++ * and plays them back in a loop.
++ */
++public final class MacroRecorder {
++	public enum State { EMPTY, RECORDING, READY, PLAYING }
++
++	private static final long LOOP_GAP_MS = 500;
++	private static final int MAX_STEPS = 5000;
++
++	private static final class Step {
++		final long time;
++		final boolean pointer;
++		final int type;
++		final int code; // key code, or pointer id
++		final int x;
++		final int y;
++
++		Step(long time, boolean pointer, int type, int code, int x, int y) {
++			this.time = time;
++			this.pointer = pointer;
++			this.type = type;
++			this.code = code;
++			this.x = x;
++			this.y = y;
++		}
++	}
++
++	private static final Handler handler = new Handler(Looper.getMainLooper());
++	private static final List<Step> steps = new ArrayList<>();
++	// Keys and pointers currently held down during playback
++	private static final List<Step> held = new ArrayList<>();
++	private static State state = State.EMPTY;
++	private static long startTime;
++	private static long duration;
++	private static int next;
++
++	private MacroRecorder() {}
++
++	public static synchronized State getState() {
++		return state;
++	}
++
++	public static synchronized void key(int type, int keyCode) {
++		add(false, type, keyCode, 0, 0);
++	}
++
++	public static synchronized void pointer(int type, int id, int x, int y) {
++		add(true, type, id, x, y);
++	}
++
++	private static void add(boolean pointer, int type, int code, int x, int y) {
++		if (state == State.RECORDING && steps.size() < MAX_STEPS) {
++			steps.add(new Step(SystemClock.uptimeMillis() - startTime, pointer, type, code, x, y));
++		}
++	}
++
++	static synchronized void startRecording() {
++		stopPlaying();
++		steps.clear();
++		startTime = SystemClock.uptimeMillis();
++		state = State.RECORDING;
++	}
++
++	static synchronized void stopRecording() {
++		if (state != State.RECORDING) {
++			return;
++		}
++		duration = SystemClock.uptimeMillis() - startTime;
++		state = steps.isEmpty() ? State.EMPTY : State.READY;
++	}
++
++	static synchronized void startPlaying() {
++		if (state != State.READY) {
++			return;
++		}
++		state = State.PLAYING;
++		next = 0;
++		startTime = SystemClock.uptimeMillis();
++		schedule();
++	}
++
++	static synchronized void stopPlaying() {
++		if (state != State.PLAYING) {
++			return;
++		}
++		handler.removeCallbacksAndMessages(null);
++		releaseHeld();
++		state = State.READY;
++	}
++
++	static synchronized void clear() {
++		stopPlaying();
++		steps.clear();
++		state = State.EMPTY;
++	}
++
++	private static void schedule() {
++		long time = next < steps.size() ? steps.get(next).time : duration + LOOP_GAP_MS;
++		handler.postAtTime(MacroRecorder::playNext, startTime + time);
++	}
++
++	private static synchronized void playNext() {
++		if (state != State.PLAYING) {
++			return;
++		}
++		if (next < steps.size()) {
++			play(steps.get(next++));
++		} else {
++			releaseHeld();
++			next = 0;
++			startTime = SystemClock.uptimeMillis();
++		}
++		schedule();
++	}
++
++	private static Canvas currentCanvas() {
++		MicroActivity activity = ContextHolder.getActivity();
++		if (activity == null) {
++			return null;
++		}
++		Displayable current = activity.getCurrent();
++		return current instanceof Canvas ? (Canvas) current : null;
++	}
++
++	private static void play(Step step) {
++		Canvas canvas = currentCanvas();
++		if (canvas == null) {
++			return;
++		}
++		if (step.pointer) {
++			if (step.type == CanvasEvent.POINTER_RELEASED) {
++				removeHeld(step);
++			} else {
++				removeHeld(step);
++				held.add(step);
++			}
++			Display.postEvent(CanvasEvent.getInstance(canvas, step.type, step.code, step.x, step.y));
++		} else if (step.type == CanvasEvent.KEY_PRESSED) {
++			held.add(step);
++			canvas.postKeyPressed(step.code);
++		} else if (step.type == CanvasEvent.KEY_RELEASED) {
++			removeHeld(step);
++			canvas.postKeyReleased(step.code);
++		} else {
++			canvas.postKeyRepeated(step.code);
++		}
++	}
++
++	private static void removeHeld(Step step) {
++		for (int i = held.size() - 1; i >= 0; i--) {
++			Step other = held.get(i);
++			if (other.pointer == step.pointer && other.code == step.code) {
++				held.remove(i);
++			}
++		}
++	}
++
++	private static void releaseHeld() {
++		Canvas canvas = currentCanvas();
++		if (canvas != null) {
++			for (Step step : held) {
++				if (step.pointer) {
++					Display.postEvent(CanvasEvent.getInstance(canvas,
++							CanvasEvent.POINTER_RELEASED, step.code, step.x, step.y));
++				} else {
++					canvas.postKeyReleased(step.code);
++				}
++			}
++		}
++		held.clear();
++	}
++}
 diff --git a/app/src/main/java/javax/microedition/shell/MicroActivity.java b/app/src/main/java/javax/microedition/shell/MicroActivity.java
-index ae06981..ea33f77 100644
+index ae06981..7028a36 100644
 --- a/app/src/main/java/javax/microedition/shell/MicroActivity.java
 +++ b/app/src/main/java/javax/microedition/shell/MicroActivity.java
 @@ -105,6 +105,7 @@ public class MicroActivity extends AppCompatActivity {
@@ -178,7 +512,7 @@ index ae06981..ea33f77 100644
  	private boolean pauseSuppressed;
  	private boolean pauseDisabled;
  	private boolean actionBarEnabled;
-@@ -131,6 +132,9 @@ public class MicroActivity extends AppCompatActivity {
+@@ -131,11 +132,15 @@ public class MicroActivity extends AppCompatActivity {
  
  		super.onCreate(savedInstanceState);
  		ContextHolder.setCurrentActivity(this);
@@ -188,7 +522,13 @@ index ae06981..ea33f77 100644
  
  		binding = ActivityMicroBinding.inflate(getLayoutInflater());
  		View view = binding.getRoot();
-@@ -225,6 +229,10 @@ public class MicroActivity extends AppCompatActivity {
+ 		setContentView(view);
+ 		setSupportActionBar(binding.toolbar);
++		setupMacroButton();
+ 
+ 		actionBarEnabled = sp.getBoolean(PREF_TOOLBAR, false);
+ 		statusBarEnabled = sp.getBoolean(PREF_STATUSBAR, false);
+@@ -225,6 +230,10 @@ public class MicroActivity extends AppCompatActivity {
  	public void onResume() {
  		super.onResume();
  		visible = true;
@@ -199,7 +539,7 @@ index ae06981..ea33f77 100644
  		if (!pauseSuppressed) {
  			MidletThread.resumeApp();
  		}
-@@ -233,13 +241,15 @@ public class MicroActivity extends AppCompatActivity {
+@@ -233,13 +242,71 @@ public class MicroActivity extends AppCompatActivity {
  	@Override
  	public void onPause() {
  		hideSoftInput();
@@ -212,6 +552,62 @@ index ae06981..ea33f77 100644
  		super.onPause();
  	}
  
++	private void setupMacroButton() {
++		updateMacroButton();
++		binding.macroButton.setOnClickListener(v -> {
++			switch (MacroRecorder.getState()) {
++				case EMPTY:
++					MacroRecorder.startRecording();
++					break;
++				case RECORDING:
++					MacroRecorder.stopRecording();
++					break;
++				case READY:
++					MacroRecorder.startPlaying();
++					break;
++				case PLAYING:
++					MacroRecorder.stopPlaying();
++					break;
++			}
++			updateMacroButton();
++		});
++		// Long press deletes the recording
++		binding.macroButton.setOnLongClickListener(v -> {
++			MacroRecorder.clear();
++			updateMacroButton();
++			return true;
++		});
++	}
++
++	private void updateMacroButton() {
++		int text;
++		switch (MacroRecorder.getState()) {
++			case RECORDING:
++				text = R.string.macro_finish;
++				break;
++			case READY:
++				text = R.string.macro_play;
++				break;
++			case PLAYING:
++				text = R.string.macro_stop;
++				break;
++			default:
++				text = R.string.macro_record;
++		}
++		binding.macroButton.setText(text);
++	}
++
++	private void toggleMacroButton() {
++		if (binding.macroButton.getVisibility() == View.VISIBLE) {
++			MacroRecorder.stopRecording();
++			MacroRecorder.stopPlaying();
++			updateMacroButton();
++			binding.macroButton.setVisibility(View.GONE);
++		} else {
++			binding.macroButton.setVisibility(View.VISIBLE);
++		}
++	}
++
 +	public static boolean isInBackground() {
 +		return inBackground;
 +	}
@@ -219,7 +615,7 @@ index ae06981..ea33f77 100644
  	private void hideSoftInput() {
  		if (inputMethodManager != null) {
  			IBinder windowToken = binding.displayableContainer.getWindowToken();
-@@ -531,7 +541,9 @@ public class MicroActivity extends AppCompatActivity {
+@@ -531,7 +598,9 @@ public class MicroActivity extends AppCompatActivity {
  	@Override
  	public boolean onOptionsItemSelected(@NonNull MenuItem item) {
  		int id = item.getItemId();
@@ -230,7 +626,16 @@ index ae06981..ea33f77 100644
  			showExitConfirmation();
  		} else if (id == R.id.action_save_log) {
  			saveLog();
-@@ -784,6 +796,7 @@ public class MicroActivity extends AppCompatActivity {
+@@ -550,6 +619,8 @@ public class MicroActivity extends AppCompatActivity {
+ 					InputMethodManager.SHOW_FORCED, 0);
+ 		} else if (id == R.id.action_take_screenshot) {
+ 			takeScreenshot();
++		} else if (id == R.id.action_macro) {
++			toggleMacroButton();
+ 		} else if (id == R.id.action_limit_fps) {
+ 			showLimitFpsDialog();
+ 		} else if (ContextHolder.getVk() != null) {
+@@ -784,6 +855,7 @@ public class MicroActivity extends AppCompatActivity {
  	protected void onDestroy() {
  		// Stop the MIDlet thread explicitly (fixes stuck audio)
  		MidletThread.destroyApp();
@@ -250,8 +655,28 @@ index a2339c3..0a79873 100644
  		if (startAfterDestroy != null) {
  			Config.startApp(ContextHolder.getActivity(), startAfterDestroy[0], startAfterDestroy[1], false, startAfterDestroy[2]);
  		}
+diff --git a/app/src/main/res/layout/activity_micro.xml b/app/src/main/res/layout/activity_micro.xml
+index 646a7a8..59e52d0 100644
+--- a/app/src/main/res/layout/activity_micro.xml
++++ b/app/src/main/res/layout/activity_micro.xml
+@@ -42,4 +42,14 @@
+         android:layout_width="match_parent"
+         android:layout_height="match_parent" />
+ 
++    <androidx.appcompat.widget.AppCompatButton
++        android:id="@+id/macro_button"
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        android:layout_gravity="top|end"
++        android:layout_marginTop="80dp"
++        android:alpha="0.7"
++        android:focusable="false"
++        android:visibility="gone" />
++
+ </FrameLayout>
+\ No newline at end of file
 diff --git a/app/src/main/res/menu/midlet_displayable.xml b/app/src/main/res/menu/midlet_displayable.xml
-index 47dfa6e..66b2555 100644
+index 47dfa6e..6fc5394 100644
 --- a/app/src/main/res/menu/midlet_displayable.xml
 +++ b/app/src/main/res/menu/midlet_displayable.xml
 @@ -1,4 +1,7 @@
@@ -262,25 +687,46 @@ index 47dfa6e..66b2555 100644
      <item
          android:id="@+id/action_exit_midlet"
          android:title="@string/exit" />
+@@ -21,6 +24,10 @@
+             android:id="@+id/action_take_screenshot"
+             android:title="@string/take_screenshot" />
+ 
++        <item
++            android:id="@+id/action_macro"
++            android:title="@string/action_macro" />
++
+         <item
+             android:id="@+id/action_limit_fps"
+             android:title="@string/PREF_LIMIT_FPS" />
 diff --git a/app/src/main/res/values-in/strings.xml b/app/src/main/res/values-in/strings.xml
-index 1c0e07c..2e59224 100644
+index 1c0e07c..fed00a7 100644
 --- a/app/src/main/res/values-in/strings.xml
 +++ b/app/src/main/res/values-in/strings.xml
-@@ -245,4 +245,6 @@
+@@ -245,4 +245,11 @@
      <string name="edit_resolution_title">Edit resolusi</string>
      <string name="alert_rewrite_profile">Profil bernama \"%1$s\" sudah ada.\n\nApakah Anda ingin menimpanya?</string>
      <string name="msg_unsupported_soundbank">Soundbank tidak didukung, soundbank bawaan digunakan!</string>
 +    <string name="action_minimize">Minimalkan</string>
 +    <string name="keep_alive_text">Game masih berjalan. Ketuk untuk kembali.</string>
++    <string name="action_macro">Auto klik</string>
++    <string name="macro_record">● Rekam</string>
++    <string name="macro_finish">■ Selesai</string>
++    <string name="macro_play">▶ Putar</string>
++    <string name="macro_stop">■ Stop</string>
  </resources>
 diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
-index d61084a..abc6e0e 100644
+index d61084a..d6f2644 100644
 --- a/app/src/main/res/values/strings.xml
 +++ b/app/src/main/res/values/strings.xml
-@@ -304,4 +304,6 @@
+@@ -304,4 +304,11 @@
      <string name="alert_rewrite_profile">A profile named \"%1$s\" already exists.\nDo you want to overwrite it?</string>
      <string name="msg_no_matches">No matches for \"%1$s\"</string>
      <string name="msg_unsupported_soundbank">Unsupported soundbank, default bank is used!</string>
 +    <string name="action_minimize">Minimize</string>
 +    <string name="keep_alive_text">Game is still running. Tap to return.</string>
++    <string name="action_macro">Auto click</string>
++    <string name="macro_record">● Record</string>
++    <string name="macro_finish">■ Stop rec</string>
++    <string name="macro_play">▶ Play</string>
++    <string name="macro_stop">■ Stop</string>
  </resources>
