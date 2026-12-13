@@ -197,10 +197,10 @@ index dcf4dbd..a19990a 100644
  				overlayView.removeLayer(fpsCounter);
 diff --git a/app/src/main/java/javax/microedition/shell/KeepAliveService.java b/app/src/main/java/javax/microedition/shell/KeepAliveService.java
 new file mode 100644
-index 0000000..51b3581
+index 0000000..0eab49f
 --- /dev/null
 +++ b/app/src/main/java/javax/microedition/shell/KeepAliveService.java
-@@ -0,0 +1,105 @@
+@@ -0,0 +1,108 @@
 +package javax.microedition.shell;
 +
 +import android.app.Notification;
@@ -221,6 +221,7 @@ index 0000000..51b3581
 +import androidx.core.app.ServiceCompat;
 +import androidx.core.content.ContextCompat;
 +
++import ru.playsoftware.j2meloader.MainActivity;
 +import ru.playsoftware.j2meloader.R;
 +
 +/**
@@ -273,9 +274,11 @@ index 0000000..51b3581
 +					getString(R.string.app_name), NotificationManager.IMPORTANCE_LOW);
 +			getSystemService(NotificationManager.class).createNotificationChannel(channel);
 +		}
-+		// SINGLE_TOP returns to the running game instead of starting it again
-+		Intent open = new Intent(this, MicroActivity.class)
-+				.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
++		// Same intent as the launcher icon: brings the running game's task to the front
++		Intent open = new Intent(Intent.ACTION_MAIN)
++				.addCategory(Intent.CATEGORY_LAUNCHER)
++				.setClass(this, MainActivity.class)
++				.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
 +		int piFlags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0;
 +		Notification notification = new NotificationCompat.Builder(this, CHANNEL_ID)
 +				.setSmallIcon(R.mipmap.ic_launcher)
@@ -501,20 +504,28 @@ index 0000000..a9da84f
 +	}
 +}
 diff --git a/app/src/main/java/javax/microedition/shell/MicroActivity.java b/app/src/main/java/javax/microedition/shell/MicroActivity.java
-index ae06981..7028a36 100644
+index ae06981..a74d210 100644
 --- a/app/src/main/java/javax/microedition/shell/MicroActivity.java
 +++ b/app/src/main/java/javax/microedition/shell/MicroActivity.java
-@@ -105,6 +105,7 @@ public class MicroActivity extends AppCompatActivity {
+@@ -105,6 +105,8 @@ public class MicroActivity extends AppCompatActivity {
  
  	private Displayable current;
  	private boolean visible;
++	private boolean ignored;
 +	private static volatile boolean inBackground;
  	private boolean pauseSuppressed;
  	private boolean pauseDisabled;
  	private boolean actionBarEnabled;
-@@ -131,11 +132,15 @@ public class MicroActivity extends AppCompatActivity {
+@@ -130,12 +132,22 @@ public class MicroActivity extends AppCompatActivity {
+ 		lockNightMode();
  
  		super.onCreate(savedInstanceState);
++		if (BuildConfig.FULL_EMULATOR && getIntent().getData() == null) {
++			// No game to start. Close quietly, without touching a game that is already running.
++			ignored = true;
++			finish();
++			return;
++		}
  		ContextHolder.setCurrentActivity(this);
 +		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 +			ContextHolder.requestPermission(android.Manifest.permission.POST_NOTIFICATIONS);
@@ -528,7 +539,7 @@ index ae06981..7028a36 100644
  
  		actionBarEnabled = sp.getBoolean(PREF_TOOLBAR, false);
  		statusBarEnabled = sp.getBoolean(PREF_STATUSBAR, false);
-@@ -225,6 +230,10 @@ public class MicroActivity extends AppCompatActivity {
+@@ -225,6 +237,10 @@ public class MicroActivity extends AppCompatActivity {
  	public void onResume() {
  		super.onResume();
  		visible = true;
@@ -539,7 +550,7 @@ index ae06981..7028a36 100644
  		if (!pauseSuppressed) {
  			MidletThread.resumeApp();
  		}
-@@ -233,13 +242,71 @@ public class MicroActivity extends AppCompatActivity {
+@@ -233,13 +249,71 @@ public class MicroActivity extends AppCompatActivity {
  	@Override
  	public void onPause() {
  		hideSoftInput();
@@ -615,7 +626,7 @@ index ae06981..7028a36 100644
  	private void hideSoftInput() {
  		if (inputMethodManager != null) {
  			IBinder windowToken = binding.displayableContainer.getWindowToken();
-@@ -531,7 +598,9 @@ public class MicroActivity extends AppCompatActivity {
+@@ -531,7 +605,9 @@ public class MicroActivity extends AppCompatActivity {
  	@Override
  	public boolean onOptionsItemSelected(@NonNull MenuItem item) {
  		int id = item.getItemId();
@@ -626,7 +637,7 @@ index ae06981..7028a36 100644
  			showExitConfirmation();
  		} else if (id == R.id.action_save_log) {
  			saveLog();
-@@ -550,6 +619,8 @@ public class MicroActivity extends AppCompatActivity {
+@@ -550,6 +626,8 @@ public class MicroActivity extends AppCompatActivity {
  					InputMethodManager.SHOW_FORCED, 0);
  		} else if (id == R.id.action_take_screenshot) {
  			takeScreenshot();
@@ -635,8 +646,14 @@ index ae06981..7028a36 100644
  		} else if (id == R.id.action_limit_fps) {
  			showLimitFpsDialog();
  		} else if (ContextHolder.getVk() != null) {
-@@ -784,6 +855,7 @@ public class MicroActivity extends AppCompatActivity {
+@@ -782,8 +860,13 @@ public class MicroActivity extends AppCompatActivity {
+ 
+ 	@Override
  	protected void onDestroy() {
++		if (ignored) {
++			super.onDestroy();
++			return;
++		}
  		// Stop the MIDlet thread explicitly (fixes stuck audio)
  		MidletThread.destroyApp();
 +		KeepAliveService.stop(this);
