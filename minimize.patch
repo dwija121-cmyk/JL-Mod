@@ -1,8 +1,25 @@
 diff --git a/app/build.gradle b/app/build.gradle
-index a3adbcd..a1484b1 100644
+index a3adbcd..8bf3f88 100644
 --- a/app/build.gradle
 +++ b/app/build.gradle
-@@ -27,6 +27,13 @@ android {
+@@ -5,6 +5,8 @@ plugins {
+ }
+ 
+ def midletArchivesBaseName
++// Copy number: -PjlSlot=2 builds "JL 2", which installs and runs beside "JL 1"
++def jlSlot = (findProperty('jlSlot') ?: '1') as int
+ 
+ android {
+     compileSdk COMPILE_SDK
+@@ -19,6 +21,7 @@ android {
+         versionName "1.9.1"
+         resValue 'string', 'app_name', rootProject.name
+         vectorDrawables.useSupportLibrary = true
++        buildConfigField 'int', 'JL_SLOT', "$jlSlot"
+         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+     }
+ 
+@@ -27,6 +30,13 @@ android {
      }
  
      signingConfigs {
@@ -16,6 +33,24 @@ index a3adbcd..a1484b1 100644
          release {
              Properties keystoreProps = new Properties()
              File keystorePropsFile = rootProject.file("keystore.properties")
+@@ -47,7 +57,7 @@ android {
+             signingConfig signingConfigs.release
+         }
+         debug {
+-            applicationIdSuffix '.debug'
++            applicationIdSuffix jlSlot > 1 ? ".debug$jlSlot" : '.debug'
+             jniDebuggable true
+             multiDexEnabled true
+             multiDexKeepProguard file('multidex-config.pro')
+@@ -136,7 +146,7 @@ androidComponents {
+         if (variant.buildType == 'debug' && variant.flavorName != 'midlet') {
+             variant.resValues.put(
+                     variant.makeResValueKey('string', 'app_name'),
+-                    new ResValue('JL-Debug', null))
++                    new ResValue("JL $jlSlot".toString(), null))
+         }
+         def baseName = variant.flavorName == 'midlet' ? "${midletArchivesBaseName}-" : "${rootProject.name}-"
+         variant.outputs.each { output ->
 diff --git a/app/jlmod-debug.jks b/app/jlmod-debug.jks
 new file mode 100644
 index 0000000000000000000000000000000000000000..94f663ce4e89528559a324c9431b02ebf3a1faac
@@ -671,6 +706,20 @@ index a2339c3..0a79873 100644
 +		KeepAliveService.stop(ContextHolder.getAppContext());
  		if (startAfterDestroy != null) {
  			Config.startApp(ContextHolder.getActivity(), startAfterDestroy[0], startAfterDestroy[1], false, startAfterDestroy[2]);
+ 		}
+diff --git a/app/src/main/java/ru/playsoftware/j2meloader/config/Config.java b/app/src/main/java/ru/playsoftware/j2meloader/config/Config.java
+index 65cbe56..25f7529 100644
+--- a/app/src/main/java/ru/playsoftware/j2meloader/config/Config.java
++++ b/app/src/main/java/ru/playsoftware/j2meloader/config/Config.java
+@@ -76,7 +76,8 @@ public class Config {
+ 
+ 	static {
+ 		Context context = ContextHolder.getAppContext();
+-		String appName = "J2ME-Loader";
++		// Each copy gets its own data folder so games and saves don't get mixed up
++		String appName = BuildConfig.JL_SLOT > 1 ? "J2ME-Loader-" + BuildConfig.JL_SLOT : "J2ME-Loader";
+ 		if (!BuildConfig.FULL_EMULATOR) {
+ 			appName = context.getString(R.string.app_name);
  		}
 diff --git a/app/src/main/res/layout/activity_micro.xml b/app/src/main/res/layout/activity_micro.xml
 index 646a7a8..59e52d0 100644
